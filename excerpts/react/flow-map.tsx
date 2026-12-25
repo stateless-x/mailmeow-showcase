@@ -30,7 +30,6 @@ function useNodes(flow: FlowMapData): NodeView[] {
   const number = new Intl.NumberFormat(lang === 'th' ? 'th-TH' : 'en-GB')
   const n = (v: number) => number.format(v)
   const keys = flow.app.keys === 0 ? f.keys.none : flow.app.keys === 1 ? f.keys.one : fill(f.keys.many, { n: n(flow.app.keys) })
-  // Under a minute the relative time would read "used now", which adds nothing, so it is left out.
   const justNow = flow.app.last_used_at ? Date.now() - new Date(flow.app.last_used_at).getTime() < 60_000 : false
   const used = flow.app.keys === 0 || justNow ? '' : flow.app.last_used_at ? fill(f.keys.used, { when: formatRelative(flow.app.last_used_at, lang) }) : f.keys.unused
   const inboxes = flow.inboxes
@@ -65,11 +64,6 @@ function NodeLink({ id, flow, orgId, className, children, label }: { id: FlowNod
   }
 }
 
-/**
- * The whole workspace as one picture: Your app, mailmeow, Your domain, Inboxes, and the webhook that reports back.
- * Each node is a link to the screen that fixes it. A connector is solid once the node after it works and dashed until then.
- * Horizontal from 768px, vertical below. `compact` drops the count lines; `highlight` marks the node the page is about.
- */
 export function FlowMap({ flow, compact = false, highlight }: { flow: FlowMapData; compact?: boolean; highlight?: FlowNodeId }) {
   const t = useStrings().overview
   const org = useCurrentOrg()
@@ -125,7 +119,6 @@ export function FlowMap({ flow, compact = false, highlight }: { flow: FlowMapDat
   )
 }
 
-/** For pages that have no overview of their own (Domains, Webhooks). It shows nothing until the numbers arrive. */
 export function FlowMapFromOverview(props: { compact?: boolean; highlight?: FlowNodeId }) {
   const org = useCurrentOrg()
   const query = useQuery({ queryKey: qk.overview(org.id), queryFn: () => api.overview(org.id) })
