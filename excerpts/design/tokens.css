@@ -11,7 +11,6 @@
 :root {
   color-scheme: light;
 
-  /* Surfaces and text */
   --background: #F8F4EC;
   --foreground: #1F1B16;
   --card: #FFFDF8;
@@ -23,34 +22,29 @@
   --secondary: #EFE9DC;
   --secondary-foreground: #1F1B16;
 
-  /* The one accent: grape violet */
   --primary: #5B34DA;
   --primary-foreground: #FFFFFF;
   --primary-hover: #4A27BF;
-  --accent: #EBE4FA;            /* hover and selected surface */
+  --accent: #EBE4FA;
   --accent-foreground: #43229F;
   --ring: #5B34DA;
 
-  /* Playful secondary: lime highlighter. Site only, never text color. */
-  --highlight: #C9F25A;            /* sticky notes, sticker fills */
+  --highlight: #C9F25A;
   --highlight-foreground: #1F1B16;
-  --highlight-band: #C9F25A;       /* band behind highlighted words */
+  --highlight-band: #C9F25A;
 
-  /* Tactile edge: the solid outline and the hard "lip" under buttons and cards */
   --edge: #1F1B16;
   --primary-edge: #1F1B16;
   --edge-width: 1.5px;
-  --lip: 0 3px 0 var(--edge);      /* site buttons, site cards */
-  --lip-sm: 0 2px 0 var(--edge);   /* app buttons */
+  --lip: 0 3px 0 var(--edge);
+  --lip-sm: 0 2px 0 var(--edge);
 
-  /* Lines */
-  --border: #DDD5C4;            /* hairlines, decorative only */
-  --input: #1F1B16;             /* control outlines = edge */
+  --border: #DDD5C4;
+  --input: #1F1B16;
 
   --destructive: #B4232C;
   --destructive-foreground: #FFFFFF;
 
-  /* Sidebar (second neutral layer) */
   --sidebar: #F1ECE1;
   --sidebar-foreground: #1F1B16;
   --sidebar-primary: #5B34DA;
@@ -60,7 +54,6 @@
   --sidebar-border: #DDD5C4;
   --sidebar-ring: #5B34DA;
 
-  /* Email status: text/icon color, then tint surface. Always with icon + label. */
   --status-queued: #5F574B;
   --status-queued-bg: #EFE9DC;
   --status-sent: #0B6A86;
@@ -78,7 +71,6 @@
   --status-suppressed: #3F392F;
   --status-suppressed-bg: #E4DCCB;
 
-  /* Generic feedback maps onto status hues */
   --success: var(--status-delivered);
   --success-bg: var(--status-delivered-bg);
   --warning: var(--status-delivery-delayed);
@@ -86,7 +78,6 @@
   --info: var(--status-sent);
   --info-bg: var(--status-sent-bg);
 
-  /* Code */
   --code: #EFE9DC;
   --code-foreground: #1F1B16;
   --code-keyword: #5B34DA;
@@ -94,49 +85,42 @@
   --code-number: #A3266F;
   --code-comment: #6B6255;
 
-  /* Charts. Two categorical series plus one neutral. Status hues are never series colors.
-     Validated with the dataviz palette checker on --background (CVD, lightness band, 3:1). */
-  --chart-1: #5B34DA;            /* first series (transactional), single-series lines */
-  --chart-2: #2A8BC9;            /* second series (broadcast) */
-  --chart-3: #8C8375;            /* context: previous period, "other" */
-  --chart-4: #8A5A00;            /* failed in the daily outcomes chart: amber, apart from red bounced and grape complained */
-  --chart-grid: var(--border);   /* gridlines and axes, 1px solid */
-  --chart-limit: var(--destructive); /* safe-limit line */
+  --chart-1: #5B34DA;
+  --chart-2: #2A8BC9;
+  --chart-3: #8C8375;
+  --chart-4: #8A5A00;
+  --chart-grid: var(--border);
+  --chart-limit: var(--destructive);
   --meter-track: #E4DCCB;
 
-  /* Danger surface for blocking problems (paused, failed payment) */
   --danger: var(--status-failed);
   --danger-bg: var(--status-failed-bg);
 
-  /* Modal backdrop: flat, no blur */
   --scrim: rgb(31 27 22 / 0.5);
 
-  /* Overlays (popover, toast, dialog): edge outline plus a hard lip. No blur anywhere. */
   --shadow-overlay: 0 4px 0 var(--edge);
 
-  /* Type */
-  --font-display: "Mitr", "Atkinson Hyperlegible Next", system-ui, sans-serif; /* headings, Latin and Thai */
+  --font-display: "Mitr", "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --font-sans: "Atkinson Hyperlegible Next", "Anuphan", system-ui, sans-serif;
   --font-mono: "Atkinson Hyperlegible Mono", "Anuphan", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --text-xs: 0.75rem;     /* 12  meta, Latin only */
-  --text-sm: 0.8125rem;   /* 13  table cells, labels */
-  --text-base: 0.875rem;  /* 14  app body */
-  --text-md: 1rem;        /* 16  site and docs body */
-  --text-lg: 1.125rem;    /* 18  section title */
-  --text-xl: 1.375rem;    /* 22  page title */
-  --text-2xl: 1.75rem;    /* 28  docs h1 */
-  --text-display: clamp(2.125rem, 1.4rem + 3.2vw, 3.5rem); /* site hero only */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-display: clamp(2.125rem, 1.4rem + 3.2vw, 3.5rem);
 
-  --leading-tight: 1.2;   /* Latin headings */
-  --leading-ui: 1.45;     /* controls, table cells */
-  --leading-body: 1.6;    /* prose */
-  --leading-th-tight: 1.4;  /* Thai headings, floor */
-  --leading-th-ui: 1.55;    /* Thai controls, table cells */
-  --leading-th-body: 1.75;  /* Thai prose */
+  --leading-tight: 1.2;
+  --leading-ui: 1.45;
+  --leading-body: 1.6;
+  --leading-th-tight: 1.4;
+  --leading-th-ui: 1.55;
+  --leading-th-body: 1.75;
 
-  /* Shape and space */
-  --radius: 0.5rem;       /* 8px. sm 6, md 8, lg 12 */
+  --radius: 0.5rem;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -146,79 +130,72 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-24: 6rem;
-  /* Scale is 4px based: 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 96. Nothing else. */
   --space-0: 0;
   --space-5: 1.25rem;
   --space-10: 2.5rem;
 
-  /* Spacing standard: components use these names, never raw numbers.
-     Rules and the full table: DESIGN.md §Spacing and sizing standard. */
-  --control-h-sm: 2rem;          /* 32 nav items, segmented, small buttons */
-  --control-h: 2.25rem;          /* 36 default button, input, select */
-  --control-h-lg: 3rem;          /* 48 site CTA */
-  --control-pad-x-sm: var(--space-3);  /* 12 */
-  --control-pad-x: var(--space-4);     /* 16 */
-  --control-pad-x-lg: var(--space-5);  /* 20 */
-  --icon-gap: var(--space-2);          /* 8 icon to label, everywhere */
-  --inline-gap: var(--space-2);        /* 8 between buttons, chips, toolbar items */
-  --badge-h: 1.5rem;                   /* 24 */
-  --badge-pad-x: var(--space-2);       /* 8 */
+  --control-h-sm: 2rem;
+  --control-h: 2.25rem;
+  --control-h-lg: 3rem;
+  --control-pad-x-sm: var(--space-3);
+  --control-pad-x: var(--space-4);
+  --control-pad-x-lg: var(--space-5);
+  --icon-gap: var(--space-2);
+  --inline-gap: var(--space-2);
+  --badge-h: 1.5rem;
+  --badge-pad-x: var(--space-2);
 
-  --field-label-gap: var(--space-2);   /* 8 label to control */
-  --field-hint-gap: var(--space-1);    /* 4 control to hint or error */
-  --form-gap: var(--space-4);          /* 16 field to field */
-  --group-gap: var(--space-6);         /* 24 group to group, header to toolbar */
+  --field-label-gap: var(--space-2);
+  --field-hint-gap: var(--space-1);
+  --form-gap: var(--space-4);
+  --group-gap: var(--space-6);
 
-  --card-pad: var(--space-6);          /* 24 site and docs cards */
-  --card-pad-app: var(--space-4);      /* 16 app panels, stat tiles */
-  --modal-pad: var(--space-6);         /* 24 all sides */
-  --modal-gap: var(--space-4);         /* 16 title, body, actions */
-  --banner-pad: var(--space-3) var(--space-4);  /* 12 / 16 */
-  --toast-pad: var(--space-3) var(--space-4);   /* 12 / 16 */
-  --cell-pad-y: var(--space-3);        /* 12 table rows */
-  --cell-pad-y-compact: var(--space-2);/* 8 dense admin tables */
-  --cell-pad-x: var(--space-3);        /* 12 between columns */
-  --cell-pad-x-edge: var(--space-4);   /* 16 first and last column */
+  --card-pad: var(--space-6);
+  --card-pad-app: var(--space-4);
+  --modal-pad: var(--space-6);
+  --modal-gap: var(--space-4);
+  --banner-pad: var(--space-3) var(--space-4);
+  --toast-pad: var(--space-3) var(--space-4);
+  --cell-pad-y: var(--space-3);
+  --cell-pad-y-compact: var(--space-2);
+  --cell-pad-x: var(--space-3);
+  --cell-pad-x-edge: var(--space-4);
 
-  --nav-item-h: var(--control-h-sm);   /* 32 */
-  --nav-pad: var(--space-3);           /* 12 sidebar inner padding */
-  --nav-gap: var(--space-1);           /* 4 between items */
-  --nav-group-gap: var(--space-6);     /* 24 between groups */
+  --nav-item-h: var(--control-h-sm);
+  --nav-pad: var(--space-3);
+  --nav-gap: var(--space-1);
+  --nav-group-gap: var(--space-6);
 
-  --page-pad-x: var(--space-8);        /* 32 app content */
-  --page-pad-y: var(--space-8);        /* 32 */
-  --section-gap-app: var(--space-8);   /* 32 between page sections in the app */
-  --site-gutter: var(--space-6);       /* 24 site and docs */
-  --site-section-y: var(--space-24);   /* 96 between site sections */
-  --tap-min: 2.75rem;                  /* 44 minimum touch target on touch screens */
+  --page-pad-x: var(--space-8);
+  --page-pad-y: var(--space-8);
+  --section-gap-app: var(--space-8);
+  --site-gutter: var(--space-6);
+  --site-section-y: var(--space-24);
+  --tap-min: 2.75rem;
 
-  /* App shell per device (DESIGN.md §Devices) */
-  --sidebar-w: 13.5rem;                /* 216 desktop sidebar */
-  --rail-w: 4rem;                      /* 64 tablet icon rail */
-  --tabbar-h: 3.5rem;                  /* 56 mobile bottom tab bar, plus env(safe-area-inset-bottom) */
-  --sheet-max-h: 90dvh;                /* mobile bottom sheet */
+  --sidebar-w: 13.5rem;
+  --rail-w: 4rem;
+  --tabbar-h: 3.5rem;
+  --sheet-max-h: 90dvh;
 
-  /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 120ms;
   --duration-base: 180ms;
 }
 
-/* Thai needs more vertical room: heights grow, horizontal padding stays. */
 :lang(th) {
-  --control-h-sm: 2.25rem;  /* 36 */
-  --control-h: 2.5rem;      /* 40 */
-  --badge-h: 1.75rem;       /* 28 */
+  --control-h-sm: 2.25rem;
+  --control-h: 2.5rem;
+  --badge-h: 1.75rem;
 }
 
-/* Below 768px: tighter page edges and sections; component padding unchanged. */
 @media (max-width: 767px) {
   :root {
-    --page-pad-x: var(--space-4);      /* 16 */
-    --page-pad-y: var(--space-6);      /* 24 */
-    --site-gutter: var(--space-4);     /* 16 */
-    --site-section-y: var(--space-16); /* 64 */
-    --modal-pad: var(--space-4);       /* 16 */
+    --page-pad-x: var(--space-4);
+    --page-pad-y: var(--space-6);
+    --site-gutter: var(--space-4);
+    --site-section-y: var(--space-16);
+    --modal-pad: var(--space-4);
   }
 }
 
@@ -299,8 +276,6 @@
   --shadow-overlay: 0 4px 0 var(--edge);
 }
 
-/* ---- Tailwind v4 mapping (app.css in the Vite app). Delete if on Tailwind v3. ---- */
-/* --font-sans and --font-mono in :root already override Tailwind's defaults, so they are not remapped here. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
