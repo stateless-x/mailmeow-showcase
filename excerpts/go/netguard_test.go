@@ -111,8 +111,6 @@ func TestCheckURL(t *testing.T) {
 		{"https://nope.example.com/", false, CodeUnresolvable},
 		{"https://empty.example.com/", false, CodeUnresolvable},
 
-		// Development: loopback receivers (incl. http://localhost) are allowed; every other
-		// private address stays refused, and other http is not https.
 		{"http://localhost:3000/x", true, ""},
 		{"http://127.0.0.1:8080/x", true, ""},
 		{"http://[::1]:8080/x", true, ""},
@@ -121,7 +119,6 @@ func TestCheckURL(t *testing.T) {
 		{"http://hooks.example.com/x", true, CodeNotHTTPS},
 		{"http://10.0.0.5/x", true, CodeNotHTTPS},
 		{"http://localhost.evil.com/", true, CodeNotHTTPS},
-		// Without development, http://localhost is refused as not https.
 		{"http://localhost:3000/x", false, CodeNotHTTPS},
 	}
 	for _, tt := range tests {
